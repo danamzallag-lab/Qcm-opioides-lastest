@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM Professionnel - Opioïdes Palier II</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #020617 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            max-width: 900px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .progress-container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #10B981 0%, #059669 100%);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .content {
+            padding: 40px;
+            background: #0F172A;
+        }
+
+        .question-card {
+            display: none;
+        }
+
+        .question-card.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-type {
+            display: inline-block;
+            background: #10B981;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .question-title {
+            font-size: 20px;
+            color: white;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .option:hover {
+            border-color: #10B981;
+            background: rgba(16, 185, 129, 0.1);
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #10B981;
+        }
+
+        .option.selected {
+            border-color: #10B981;
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        .option.correct {
+            border-color: #10B981;
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        .option.incorrect {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-left: 4px solid #10B981;
+            color: #d1fae5;
+        }
+
+        .feedback.incorrect {
+            background: rgba(239, 68, 68, 0.2);
+            border-left: 4px solid #ef4444;
+            color: #fee2e2;
+        }
+
+        .feedback-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: #0F172A;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.4);
+        }
+
+        .results-title {
+            font-size: 32px;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .results-message {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .badge-excellent {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10B981;
+            border: 2px solid #10B981;
+        }
+
+        .badge-good {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+            border: 2px solid #3b82f6;
+        }
+
+        .badge-average {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+            border: 2px solid #f59e0b;
+        }
+
+        .badge-needs-improvement {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 2px solid #ef4444;
+        }
+
+        .practical-section {
+            display: none;
+            padding: 40px;
+            background: #0F172A;
+            border-top: 3px solid #10B981;
+        }
+
+        .practical-section.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .practical-title {
+            font-size: 24px;
+            color: white;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .practical-subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+        }
+
+        .case-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .case-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .case-scenario {
+            background: rgba(16, 185, 129, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            color: #d1fae5;
+            font-style: italic;
+            border-left: 3px solid #10B981;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .closure-card {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .closure-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .closure-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .closure-card .competences {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .closure-card .competences p {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💊 QCM - Entretien Opioïdes Palier II</h1>
+            <p>Prévention du mésusage et accompagnement pharmaceutique - Niveau Intermédiaire</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">
+                <span id="progressText">Question 1/15</span>
+                <span id="scoreText">Score: 0/15</span>
+            </div>
+        </div>
+
+        <div class="content" id="quizContent">
+            <!-- Questions will be inserted here -->
+        </div>
+
+        <div class="results" id="results">
+            <div class="score-circle" id="scoreCircle">0%</div>
+            <h2 class="results-title" id="resultsTitle">Félicitations !</h2>
+            <p class="results-message" id="resultsMessage"></p>
+            <div id="badge"></div>
+            <button class="restart-btn" onclick="showPractical()">➡️ Passer à la mise en pratique</button>
+        </div>
+
+        <div class="practical-section" id="practicalSection">
+            <h2 class="practical-title">🩺 Mise en pratique - Entretien patient sous opioïdes</h2>
+            <p class="practical-subtitle">Testez votre capacité à conduire un entretien pharmaceutique EPA (Entretien Pharmaceutique Antalgiques)</p>
+
+            <div class="case-card">
+                <div class="case-title">📋 Cas 1 : M. D., 45 ans, 2ème délivrance de tramadol 50mg</div>
+                <div class="case-scenario">
+                    M. D. vient chercher son ordonnance de tramadol pour des douleurs lombaires chroniques. C'est sa 2ème délivrance. Il vous dit qu'il boit un verre de vin tous les soirs et que parfois, il prend une dose supplémentaire car "ça ne fait plus assez effet".
+                </div>
+                <p style="font-weight: 600; margin-bottom: 12px; color: white;">Quelle est votre conduite à tenir ?</p>
+                <div class="options" id="case1Options">
+                    <label class="option">
+                        <input type="radio" name="case1" value="a">
+                        <span>A. "C'est normal, vous pouvez augmenter la dose si besoin."</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="case1" value="b">
+                        <span>B. "Je vous propose un entretien EPA. Il faut éviter l'alcool avec le tramadol (risque dépresseur respiratoire) et ne jamais augmenter la dose sans avis médical. Utilisons le questionnaire POMI pour évaluer votre situation."</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="case1" value="c">
+                        <span>C. "Arrêtez immédiatement le tramadol, c'est trop dangereux."</span>
+                    </label>
+                </div>
+                <div class="feedback" id="case1Feedback"></div>
+                <button class="btn btn-primary" onclick="validateCase(1)" style="margin-top: 15px;">Valider</button>
+            </div>
+
+            <div class="case-card">
+                <div class="case-title">📋 Cas 2 : Mme L., 62 ans, codéine + Ixprim® (tramadol/paracétamol)</div>
+                <div class="case-scenario">
+                    Mme L. revient avec une ordonnance d'Ixprim®. En fin de délivrance, elle demande une boîte de Doliprane® 1000mg car "j'ai souvent mal à la tête".
+                </div>
+                <p style="font-weight: 600; margin-bottom: 12px; color: white;">Que répondez-vous ?</p>
+                <div class="options" id="case2Options">
+                    <label class="option">
+                        <input type="radio" name="case2" value="a">
+                        <span>A. "Pas de problème, voici votre Doliprane®."</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="case2" value="b">
+                        <span>B. "Attention ! Ixprim® contient déjà du paracétamol (325mg par comprimé). Si vous ajoutez du Doliprane®, vous risquez un surdosage hépatique grave. Je propose un entretien EPA pour faire le point sur vos douleurs et vos traitements."</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="case2" value="c">
+                        <span>C. "Prenez de l'ibuprofène à la place."</span>
+                    </label>
+                </div>
+                <div class="feedback" id="case2Feedback"></div>
+                <button class="btn btn-primary" onclick="validateCase(2)" style="margin-top: 15px;">Valider</button>
+            </div>
+
+            <div class="case-card">
+                <div class="case-title">📋 Cas 3 : M. C., 38 ans, tramadol depuis 3 mois</div>
+                <div class="case-scenario">
+                    M. C. vient chercher son renouvellement de tramadol. Il vous dit qu'il veut arrêter car "ça ne marche plus vraiment" et qu'il en a marre de prendre des médicaments. Il pense tout arrêter d'un coup ce weekend.
+                </div>
+                <p style="font-weight: 600; margin-bottom: 12px; color: white;">Quelle est la meilleure approche ?</p>
+                <div class="options" id="case3Options">
+                    <label class="option">
+                        <input type="radio" name="case3" value="a">
+                        <span>A. "Très bien, arrêtez tout si vous le souhaitez."</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="case3" value="b">
+                        <span>B. "Attention ! Après 3 mois de tramadol, un arrêt brutal peut provoquer un syndrome de sevrage (anxiété, douleurs, troubles du sommeil). Il faut impérativement voir votre médecin pour une décroissance progressive. Je vous propose un entretien EPA et je contacte votre médecin."</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="case3" value="c">
+                        <span>C. "Divisez juste la dose par deux pendant une semaine."</span>
+                    </label>
+                </div>
+                <div class="feedback" id="case3Feedback"></div>
+                <button class="btn btn-primary" onclick="validateCase(3)" style="margin-top: 15px;">Valider</button>
+            </div>
+
+            <div class="case-card closure-card">
+                <h3>🎓 Félicitations !</h3>
+                <p>
+                    Vous avez terminé l'évaluation complète sur l'entretien pharmaceutique opioïdes palier II (EPA). 
+                    Vous êtes maintenant capable de :
+                </p>
+                <div class="competences">
+                    <p>✅ Identifier les patients éligibles à l'EPA (≥18 ans, 2ème délivrance palier II)</p>
+                    <p>✅ Repérer les associations à risque (alcool, benzodiazépines, cumul d'opioïdes)</p>
+                    <p>✅ Utiliser le questionnaire POMI pour détecter le mésusage</p>
+                    <p>✅ Conseiller le bon usage et prévenir le syndrome de sevrage</p>
+                    <p>✅ Tracer l'entretien dans le DMP et facturer l'acte EPA (5€ TTC, 1/an)</p>
+                </div>
+                <p style="font-size: 16px; margin-top: 25px; font-weight: 600;">
+                    🛡️ Vous contribuez activement à la prévention du mésusage et de la dépendance aux opioïdes !
+                </p>
+            </div>
+
+            <button class="restart-btn" onclick="location.reload()">🔄 Recommencer le QCM</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                type: "QCU",
+                question: "À partir de quelle délivrance l'entretien pharmaceutique antalgiques (EPA) est-il proposé ?",
+                options: [
+                    "Dès la 1ère délivrance",
+                    "Dès la 2ème délivrance",
+                    "À partir de la 3ème délivrance",
+                    "Uniquement sur demande du patient"
+                ],
+                correct: [1],
+                explanation: "L'EPA est proposé dès la 2ème délivrance d'un opioïde palier II chez un patient adulte (≥18 ans). C'est un entretien de prévention du mésusage et de la dépendance, renouvelable 1 fois par période de 12 mois."
+            },
+            {
+                id: 2,
+                type: "QCM",
+                question: "Quels sont les opioïdes palier II concernés par l'EPA ? (Plusieurs réponses possibles)",
+                options: [
+                    "Tramadol",
+                    "Codéine",
+                    "Morphine",
+                    "Dihydrocodéine"
+                ],
+                correct: [0, 1, 3],
+                explanation: "Les opioïdes palier II concernés sont : tramadol, codéine, poudre d'opium et dihydrocodéine. La morphine est un opioïde palier III, non concerné par l'EPA."
+            },
+            {
+                id: 3,
+                type: "QCU",
+                question: "Quel est le tarif de l'entretien EPA en métropole ?",
+                options: [
+                    "Gratuit",
+                    "5 € TTC",
+                    "10 € TTC",
+                    "15 € TTC"
+                ],
+                correct: [1],
+                explanation: "L'EPA est facturé 5 € TTC en métropole (×1,05 en outre-mer = 5,25€). Prise en charge : 70% AMO. Acte isolé, non cumulable avec une autre prestation le même jour."
+            },
+            {
+                id: 4,
+                type: "QCU",
+                question: "Quelle est la fréquence maximale de facturation de l'EPA ?",
+                options: [
+                    "1 entretien par mois",
+                    "1 entretien par trimestre",
+                    "1 entretien par période de 12 mois",
+                    "Pas de limite"
+                ],
+                correct: [2],
+                explanation: "L'EPA peut être facturé 1 fois par période de 12 mois glissants pour un même patient. C'est un entretien de suivi annuel pour sécuriser le traitement opioïde."
+            },
+            {
+                id: 5,
+                type: "QCM",
+                question: "Quelles sont les associations à ÉVITER avec les opioïdes ? (Plusieurs réponses possibles)",
+                options: [
+                    "Alcool",
+                    "Benzodiazépines",
+                    "Paracétamol",
+                    "Autres opioïdes sans coordination"
+                ],
+                correct: [0, 1, 3],
+                explanation: "Associations à risque : alcool (effet dépresseur majoré), benzodiazépines et autres sédatifs (dépression respiratoire), cumul d'opioïdes sans coordination. Le paracétamol peut être associé (ex: Ixprim®), mais attention au cumul de paracétamol."
+            },
+            {
+                id: 6,
+                type: "QCU",
+                question: "Qu'est-ce que le questionnaire POMI ?",
+                options: [
+                    "Un outil de mesure de la douleur",
+                    "Un outil de dépistage du mésusage d'opioïdes",
+                    "Un questionnaire de satisfaction patient",
+                    "Un outil de traçabilité des ordonnances"
+                ],
+                correct: [1],
+                explanation: "Le POMI (Prescription Opioid Misuse Index) est un questionnaire validé de dépistage du mésusage d'opioïdes. Score ≥ 2 : risque de mésusage → alerter le médecin prescripteur."
+            },
+            {
+                id: 7,
+                type: "QCM",
+                question: "Quels sont les messages clés à transmettre lors d'un EPA ? (Plusieurs réponses possibles)",
+                options: [
+                    "Pas d'augmentation de dose sans avis médical",
+                    "Pas d'arrêt brutal - décroissance progressive",
+                    "Zéro alcool pendant le traitement",
+                    "Doubler la dose si douleur persistante"
+                ],
+                correct: [0, 1, 2],
+                explanation: "Messages clés : pas d'augmentation de dose sans avis, pas d'arrêt brutal (sevrage), éviter l'alcool, prudence avec la conduite. Il ne faut JAMAIS doubler la dose sans avis médical."
+            },
+            {
+                id: 8,
+                type: "QCU",
+                question: "Un patient sous tramadol depuis 3 mois veut arrêter brutalement son traitement. Que lui conseillez-vous ?",
+                options: [
+                    "Arrêter immédiatement si c'est son souhait",
+                    "Ne jamais arrêter brutalement - décroissance progressive avec avis médical obligatoire",
+                    "Diviser la dose par deux pendant 3 jours puis arrêter",
+                    "Remplacer par de l'ibuprofène"
+                ],
+                correct: [1],
+                explanation: "Après plusieurs semaines/mois de traitement opioïde, un arrêt brutal peut provoquer un syndrome de sevrage (anxiété, douleurs, troubles du sommeil, sueurs). Il faut TOUJOURS une décroissance progressive sur avis médical."
+            },
+            {
+                id: 9,
+                type: "QCM",
+                question: "Un patient sous Ixprim® (tramadol/paracétamol) demande du Doliprane® en plus. Que faites-vous ? (Plusieurs réponses possibles)",
+                options: [
+                    "Délivrer normalement le Doliprane®",
+                    "Refuser et expliquer le risque de surdosage en paracétamol (toxicité hépatique)",
+                    "Proposer un autre antalgique après avoir vérifié la compatibilité avec le traitement et l'état de santé du patient",
+                    "Délivrer mais conseiller de réduire la dose d'Ixprim®"
+                ],
+                correct: [1, 2],
+                explanation: "Ixprim® contient du paracétamol (325mg par comprimé). Ajouter du Doliprane® = RISQUE DE SURDOSAGE EN PARACÉTAMOL (toxicité hépatique grave). Il faut REFUSER et expliquer le risque. Le pharmacien peut ensuite proposer un AUTRE antalgique (ex: AINS si pas de contre-indication) APRÈS avoir vérifié la compatibilité avec le traitement et l'état de santé du patient. C'est une situation d'alerte pharmaceutique + conseil adapté."
+            },
+            {
+                id: 10,
+                type: "QCM",
+                question: "Quels sont les signaux de risque de mésusage d'opioïdes ? (Plusieurs réponses possibles)",
+                options: [
+                    "Renouvellements anticipés répétés",
+                    "Envie d'augmenter les doses",
+                    "Pertes d'ordonnances fréquentes",
+                    "Prise régulière aux horaires prescrits"
+                ],
+                correct: [0, 1, 2],
+                explanation: "Signaux d'alerte : renouvellements anticipés, pertes répétées d'ordonnances, envie d'augmenter les doses, achats parallèles, multiplication des prescripteurs. La prise régulière aux horaires prescrits est au contraire un signe de bon usage."
+            },
+            {
+                id: 11,
+                type: "QCU",
+                question: "Que doit-on tracer après un EPA ?",
+                options: [
+                    "Rien, c'est un entretien oral",
+                    "Compte-rendu bref dans le DMP/dossier patient avec les conclusions",
+                    "Uniquement la facturation",
+                    "Seulement si le patient présente un risque"
+                ],
+                correct: [1],
+                explanation: "La traçabilité est OBLIGATOIRE : renseigner un compte-rendu bref dans le DMP/dossier patient avec les conclusions de l'entretien, les messages clés transmis et le suivi envisagé. Conserver aussi la trame d'entretien renseignée."
+            },
+            {
+                id: 12,
+                type: "QCM",
+                question: "Quels sont les objectifs de l'EPA ? (Plusieurs réponses possibles)",
+                options: [
+                    "Sécuriser le traitement antalgique",
+                    "Prévenir le mésusage et la dépendance",
+                    "Évaluer la douleur et son retentissement",
+                    "Prescrire un nouvel opioïde"
+                ],
+                correct: [0, 1, 2],
+                explanation: "Objectifs de l'EPA : sécuriser le traitement antalgique, prévenir le mésusage et la dépendance, évaluer la douleur (EVA/retentissement), rappeler le bon usage, repérer les situations à risque. Le pharmacien ne prescrit pas."
+            },
+            {
+                id: 13,
+                type: "QCU",
+                question: "Un patient de 72 ans sous tramadol + 5 traitements chroniques vient pour son EPA. Que pouvez-vous proposer en plus ?",
+                options: [
+                    "Rien de particulier",
+                    "Un bilan partagé de médication (BPM) ultérieur",
+                    "Un entretien asthme",
+                    "Un bilan de prévention"
+                ],
+                correct: [1],
+                explanation: "Patient > 65 ans avec ≥ 5 traitements chroniques = ÉLIGIBLE au Bilan Partagé de Médication (BPM). Vous pouvez le proposer lors de l'EPA pour optimiser l'ensemble de ses traitements (polymédication). Le bilan de prévention concerne d'autres contextes (femme enceinte, vaccination, etc.)."
+            },
+            {
+                id: 14,
+                type: "QCM",
+                question: "Quelles mesures doivent être systématiquement rappelées lors d'un traitement par opioïdes ? (Plusieurs réponses possibles)",
+                options: [
+                    "Éviter la conduite automobile (somnolence)",
+                    "Préconiser un laxatif doux (constipation fréquente)",
+                    "Prendre le traitement uniquement en cas de douleur",
+                    "Surveiller les effets indésirables (nausées, vertiges)"
+                ],
+                correct: [0, 1, 3],
+                explanation: "Conseils systématiques : prudence avec la conduite (somnolence), préconiser un laxatif doux (constipation très fréquente avec opioïdes), surveiller les EI (nausées, vertiges, somnolence). Certains opioïdes se prennent à horaires fixes (Ixprim® par exemple)."
+            },
+            {
+                id: 15,
+                type: "QCU",
+                question: "Quel est le signe principal d'un surdosage en opioïdes ?",
+                options: [
+                    "Tachycardie importante",
+                    "Dépression respiratoire (respiration lente/faible)",
+                    "Hypertension artérielle",
+                    "Diarrhée importante"
+                ],
+                correct: [1],
+                explanation: "Le signe majeur de surdosage en opioïdes est la DÉPRESSION RESPIRATOIRE (respiration lente, superficielle) associée à une somnolence extrême. C'est une URGENCE VITALE : appeler le 15/112 immédiatement. Les opioïdes provoquent plutôt une constipation."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+
+        function init() {
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const question = questions[currentQuestion];
+            const content = document.getElementById('quizContent');
+            
+            let optionsHTML = '';
+            const inputType = question.type === 'QCU' ? 'radio' : 'checkbox';
+            
+            question.options.forEach((option, index) => {
+                optionsHTML += `
+                    <label class="option" data-index="${index}">
+                        <input type="${inputType}" name="question${question.id}" value="${index}">
+                        <span>${option}</span>
+                    </label>
+                `;
+            });
+
+            content.innerHTML = `
+                <div class="question-card active">
+                    <span class="question-type">${question.type} - ${question.type === 'QCU' ? '1 seule réponse' : 'Plusieurs réponses possibles'}</span>
+                    <h2 class="question-title">${question.question}</h2>
+                    <div class="options" id="options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="feedback" id="feedback"></div>
+                    <div class="buttons">
+                        <button class="btn btn-secondary" onclick="previousQuestion()" ${currentQuestion === 0 ? 'disabled' : ''}>← Précédent</button>
+                        <button class="btn btn-primary" id="validateBtn" onclick="validateAnswer()">Valider</button>
+                    </div>
+                </div>
+            `;
+
+            updateProgress();
+            addOptionListeners();
+        }
+
+        function addOptionListeners() {
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    const input = this.querySelector('input');
+                    if (input.type === 'radio') {
+                        document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                        this.classList.add('selected');
+                    } else {
+                        this.classList.toggle('selected');
+                    }
+                });
+            });
+        }
+
+        function validateAnswer() {
+            const question = questions[currentQuestion];
+            const selectedOptions = Array.from(document.querySelectorAll(`input[name="question${question.id}"]:checked`))
+                .map(input => parseInt(input.value));
+
+            if (selectedOptions.length === 0) {
+                alert('Veuillez sélectionner au moins une réponse.');
+                return;
+            }
+
+            const isCorrect = JSON.stringify(selectedOptions.sort()) === JSON.stringify(question.correct.sort());
+            
+            userAnswers.push({
+                questionId: question.id,
+                selected: selectedOptions,
+                correct: question.correct,
+                isCorrect: isCorrect
+            });
+
+            if (isCorrect) {
+                score++;
+            }
+
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.add('disabled');
+                const index = parseInt(option.dataset.index);
+                if (question.correct.includes(index)) {
+                    option.classList.add('correct');
+                } else if (selectedOptions.includes(index)) {
+                    option.classList.add('incorrect');
+                }
+            });
+
+            const feedback = document.getElementById('feedback');
+            feedback.className = `feedback show ${isCorrect ? 'correct' : 'incorrect'}`;
+            feedback.innerHTML = `
+                <div class="feedback-title">
+                    ${isCorrect ? '✅ Bonne réponse !' : '❌ Réponse incorrecte'}
+                </div>
+                <div>💡 ${question.explanation}</div>
+            `;
+
+            const validateBtn = document.getElementById('validateBtn');
+            validateBtn.textContent = currentQuestion < questions.length - 1 ? 'Question suivante →' : 'Voir les résultats 🎯';
+            validateBtn.onclick = currentQuestion < questions.length - 1 ? nextQuestion : showResults;
+
+            updateScore();
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            displayQuestion();
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Question ${currentQuestion + 1}/${questions.length}`;
+        }
+
+        function updateScore() {
+            document.getElementById('scoreText').textContent = `Score: ${score}/${questions.length}`;
+        }
+
+        function showResults() {
+            const percentage = Math.round((score / questions.length) * 100);
+            const content = document.getElementById('quizContent');
+            const results = document.getElementById('results');
+            
+            content.style.display = 'none';
+            results.classList.add('show');
+
+            document.getElementById('scoreCircle').textContent = percentage + '%';
+            
+            let title, message, badgeClass, badgeText;
+            
+            if (percentage >= 90) {
+                title = '🎉 Excellent !';
+                message = 'Vous maîtrisez parfaitement l\'entretien pharmaceutique antalgiques (EPA). Votre expertise en prévention du mésusage d\'opioïdes est remarquable !';
+                badgeClass = 'badge-excellent';
+                badgeText = '⭐ Expert EPA - Opioïdes';
+            } else if (percentage >= 75) {
+                title = '👏 Très bien !';
+                message = 'Vous avez une bonne compréhension de l\'EPA. Continuez à approfondir certains points pour parfaire votre pratique de prévention.';
+                badgeClass = 'badge-good';
+                badgeText = '✅ Compétences solides';
+            } else if (percentage >= 60) {
+                title = '👍 Bien !';
+                message = 'Vous avez les bases de l\'EPA. Il serait bénéfique de revoir les outils (POMI), les associations à risque et la gestion du sevrage.';
+                badgeClass = 'badge-average';
+                badgeText = '📚 À approfondir';
+            } else {
+                title = '💪 À améliorer';
+                message = 'L\'EPA nécessite encore du travail. Reprenez les concepts fondamentaux, le questionnaire POMI et les messages clés de prévention.';
+                badgeClass = 'badge-needs-improvement';
+                badgeText = '📖 Révision nécessaire';
+            }
+
+            document.getElementById('resultsTitle').textContent = title;
+            document.getElementById('resultsMessage').textContent = message + ` Vous avez répondu correctement à ${score} questions sur ${questions.length}.`;
+            document.getElementById('badge').innerHTML = `<span class="badge ${badgeClass}">${badgeText}</span>`;
+        }
+
+        function showPractical() {
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('practicalSection').classList.add('show');
+        }
+
+        function validateCase(caseNumber) {
+            const selectedOption = document.querySelector(`input[name="case${caseNumber}"]:checked`);
+            
+            if (!selectedOption) {
+                alert('Veuillez sélectionner une réponse.');
+                return;
+            }
+
+            const correctAnswers = {
+                1: 'b',
+                2: 'b',
+                3: 'b'
+            };
+
+            const feedbacks = {
+                1: {
+                    correct: '✅ Excellente approche ! Vous identifiez les 2 red flags majeurs (alcool + escalade de dose), proposez l\'EPA de manière structurée, et utilisez l\'outil POMI pour objectiver le risque. Vous adoptez une posture préventive et sécurisante. C\'est une pratique pharmaceutique exemplaire.',
+                    incorrect: '❌ Votre approche comporte des risques. Points clés : 1) Alcool + opioïdes = dépression respiratoire (CONTRE-INDICATION), 2) Escalade de dose sans avis = signal de mésusage, 3) 2ème délivrance = moment idéal pour EPA + POMI. Ne jamais banaliser ces signaux ni conseiller l\'arrêt brutal.'
+                },
+                2: {
+                    correct: '✅ Parfait ! Vous détectez le risque majeur de surdosage en paracétamol (Ixprim® = tramadol 37,5mg + paracétamol 325mg). Vous REFUSEZ la délivrance, expliquez clairement le risque hépatique, et saisissez l\'opportunité d\'un EPA. C\'est un acte de sécurisation pharmaceutique essentiel.',
+                    incorrect: '❌ DANGER ! Délivrer du Doliprane® en plus d\'Ixprim® = SURDOSAGE EN PARACÉTAMOL = toxicité hépatique pouvant être MORTELLE. Le pharmacien DOIT refuser cette délivrance et expliquer le risque. C\'est aussi l\'occasion d\'un EPA (2ème renouvellement). L\'ibuprofène n\'est pas la solution (interactions, EI digestifs).'
+                },
+                3: {
+                    correct: '✅ Excellente gestion ! Vous identifiez le risque de SYNDROME DE SEVRAGE (après 3 mois de tramadol), bloquez l\'arrêt brutal, orientez vers le médecin pour une décroissance PROGRESSIVE, et proposez l\'EPA + coordination. Vous prévenez une situation potentiellement grave (anxiété, douleurs rebond, troubles). C\'est un conseil pharmaceutique sécuritaire.',
+                    incorrect: '❌ ATTENTION DANGER ! Après 3 mois de tramadol, l\'arrêt brutal provoque un SYNDROME DE SEVRAGE (anxiété, agitation, douleurs rebond, troubles du sommeil, sueurs, tachycardie). Il faut TOUJOURS une décroissance progressive sur avis médical. Diviser la dose soi-même est aussi dangereux. Le rôle du pharmacien : alerter, bloquer, orienter.'
+                }
+            };
+
+            const isCorrect = selectedOption.value === correctAnswers[caseNumber];
+            const feedback = document.getElementById(`case${caseNumber}Feedback`);
+            
+            feedback.className = `feedback show ${isCorrect ? 'correct' : 'incorrect'}`;
+            feedback.innerHTML = isCorrect ? feedbacks[caseNumber].correct : feedbacks[caseNumber].incorrect;
+
+            document.getElementById(`case${caseNumber}Options`).querySelectorAll('.option').forEach(option => {
+                option.classList.add('disabled');
+                if (option.querySelector('input').value === correctAnswers[caseNumber]) {
+                    option.classList.add('correct');
+                } else if (option.querySelector('input').checked) {
+                    option.classList.add('incorrect');
+                }
+            });
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>

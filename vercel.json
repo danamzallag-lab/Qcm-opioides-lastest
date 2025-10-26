@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "qcm-opioides.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/",
+      "dest": "/qcm-opioides.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/qcm-opioides.html"
+    }
+  ]
+}
