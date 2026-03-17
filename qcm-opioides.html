@@ -474,15 +474,15 @@
                 <div class="options" id="case1Options">
                     <label class="option">
                         <input type="radio" name="case1" value="a">
-                        <span>A. "C'est normal, vous pouvez augmenter la dose si besoin."</span>
+                        <span>A. "Je vous propose un entretien EPA. Il faut éviter l'alcool avec le tramadol (risque dépresseur respiratoire) et ne jamais augmenter la dose sans avis médical. Utilisons le questionnaire POMI pour évaluer votre situation."</span>
                     </label>
                     <label class="option">
                         <input type="radio" name="case1" value="b">
-                        <span>B. "Je vous propose un entretien EPA. Il faut éviter l'alcool avec le tramadol (risque dépresseur respiratoire) et ne jamais augmenter la dose sans avis médical. Utilisons le questionnaire POMI pour évaluer votre situation."</span>
+                        <span>B. "C'est courant avec le tramadol, la tolérance s'installe progressivement. Vous pouvez ajuster la dose ponctuellement et le vin en quantité modérée ne pose pas de problème majeur."</span>
                     </label>
                     <label class="option">
                         <input type="radio" name="case1" value="c">
-                        <span>C. "Arrêtez immédiatement le tramadol, c'est trop dangereux."</span>
+                        <span>C. "Le tramadol est trop dangereux dans votre cas. Il faut arrêter immédiatement le traitement et consulter votre médecin pour une alternative non opioïde."</span>
                     </label>
                 </div>
                 <div class="feedback" id="case1Feedback"></div>
@@ -498,7 +498,7 @@
                 <div class="options" id="case2Options">
                     <label class="option">
                         <input type="radio" name="case2" value="a">
-                        <span>A. "Pas de problème, voici votre Doliprane®."</span>
+                        <span>A. "Pas de problème, le Doliprane® 1000mg est en vente libre et compatible avec la plupart des traitements antalgiques. Prenez-le en décalé de l'Ixprim®."</span>
                     </label>
                     <label class="option">
                         <input type="radio" name="case2" value="b">
@@ -506,7 +506,7 @@
                     </label>
                     <label class="option">
                         <input type="radio" name="case2" value="c">
-                        <span>C. "Prenez de l'ibuprofène à la place."</span>
+                        <span>C. "Je vous déconseille le Doliprane® dans votre cas. Prenez plutôt de l'ibuprofène 400mg, c'est plus adapté pour les céphalées et compatible avec votre traitement actuel."</span>
                     </label>
                 </div>
                 <div class="feedback" id="case2Feedback"></div>
@@ -522,15 +522,15 @@
                 <div class="options" id="case3Options">
                     <label class="option">
                         <input type="radio" name="case3" value="a">
-                        <span>A. "Très bien, arrêtez tout si vous le souhaitez."</span>
+                        <span>A. "Je comprends votre lassitude. Si le tramadol ne vous soulage plus, terminez votre boîte en cours et ne renouvelez pas l'ordonnance ce weekend."</span>
                     </label>
                     <label class="option">
                         <input type="radio" name="case3" value="b">
-                        <span>B. "Attention ! Après 3 mois de tramadol, un arrêt brutal peut provoquer un syndrome de sevrage (anxiété, douleurs, troubles du sommeil). Il faut impérativement voir votre médecin pour une décroissance progressive. Je vous propose un entretien EPA et je contacte votre médecin."</span>
+                        <span>B. "Je comprends votre souhait. Divisez votre dose par deux cette semaine, puis arrêtez la semaine suivante. C'est suffisant pour un palier II comme le tramadol."</span>
                     </label>
                     <label class="option">
                         <input type="radio" name="case3" value="c">
-                        <span>C. "Divisez juste la dose par deux pendant une semaine."</span>
+                        <span>C. "Attention ! Après 3 mois de tramadol, un arrêt brutal peut provoquer un syndrome de sevrage (anxiété, douleurs, troubles du sommeil). Il faut impérativement voir votre médecin pour une décroissance progressive. Je vous propose un entretien EPA et je contacte votre médecin."</span>
                     </label>
                 </div>
                 <div class="feedback" id="case3Feedback"></div>
@@ -566,12 +566,12 @@
                 type: "QCU",
                 question: "À partir de quelle délivrance l'entretien pharmaceutique antalgiques (EPA) est-il proposé ?",
                 options: [
-                    "Dès la 1ère délivrance",
+                    "Dès la 1ère délivrance (prévention précoce)",
+                    "À partir de la 3ème délivrance (suivi renforcé)",
                     "Dès la 2ème délivrance",
-                    "À partir de la 3ème délivrance",
-                    "Uniquement sur demande du patient"
+                    "Uniquement sur demande du patient ou de son médecin"
                 ],
-                correct: [1],
+                correct: [2],
                 explanation: "L'EPA est proposé dès la 2ème délivrance d'un opioïde palier II chez un patient adulte (≥18 ans). C'est un entretien de prévention du mésusage et de la dépendance, renouvelable 1 fois par période de 12 mois."
             },
             {
@@ -592,10 +592,10 @@
                 type: "QCU",
                 question: "Quel est le tarif de l'entretien EPA en métropole ?",
                 options: [
-                    "Gratuit",
-                    "5 € TTC",
-                    "10 € TTC",
-                    "15 € TTC"
+                    "Gratuit (pris en charge à 100% par l'Assurance Maladie)",
+                    "5 € TTC (prise en charge à 70% par l'AMO)",
+                    "10 € TTC (prise en charge à 60% par l'AMO)",
+                    "15 € TTC (prise en charge à 70% par l'AMO)"
                 ],
                 correct: [1],
                 explanation: "L'EPA est facturé 5 € TTC en métropole (×1,05 en outre-mer = 5,25€). Prise en charge : 70% AMO. Acte isolé, non cumulable avec une autre prestation le même jour."
@@ -605,12 +605,12 @@
                 type: "QCU",
                 question: "Quelle est la fréquence maximale de facturation de l'EPA ?",
                 options: [
-                    "1 entretien par mois",
-                    "1 entretien par trimestre",
-                    "1 entretien par période de 12 mois",
-                    "Pas de limite"
+                    "1 entretien par mois (soit 12 par an maximum)",
+                    "Pas de limite de fréquence (à la discrétion du pharmacien)",
+                    "1 entretien par trimestre (soit 4 par an maximum)",
+                    "1 entretien par période de 12 mois glissants"
                 ],
-                correct: [2],
+                correct: [3],
                 explanation: "L'EPA peut être facturé 1 fois par période de 12 mois glissants pour un même patient. C'est un entretien de suivi annuel pour sécuriser le traitement opioïde."
             },
             {
@@ -631,12 +631,12 @@
                 type: "QCU",
                 question: "Qu'est-ce que le questionnaire POMI ?",
                 options: [
-                    "Un outil de mesure de la douleur",
                     "Un outil de dépistage du mésusage d'opioïdes",
-                    "Un questionnaire de satisfaction patient",
-                    "Un outil de traçabilité des ordonnances"
+                    "Un outil de mesure de l'intensité de la douleur (échelle visuelle)",
+                    "Un questionnaire de satisfaction et de vécu patient",
+                    "Un outil de traçabilité des ordonnances sécurisées"
                 ],
-                correct: [1],
+                correct: [0],
                 explanation: "Le POMI (Prescription Opioid Misuse Index) est un questionnaire validé de dépistage du mésusage d'opioïdes. Score ≥ 2 : risque de mésusage → alerter le médecin prescripteur."
             },
             {
@@ -657,12 +657,12 @@
                 type: "QCU",
                 question: "Un patient sous tramadol depuis 3 mois veut arrêter brutalement son traitement. Que lui conseillez-vous ?",
                 options: [
-                    "Arrêter immédiatement si c'est son souhait",
-                    "Ne jamais arrêter brutalement - décroissance progressive avec avis médical obligatoire",
-                    "Diviser la dose par deux pendant 3 jours puis arrêter",
-                    "Remplacer par de l'ibuprofène"
+                    "Réduire la dose de moitié pendant 3 jours puis arrêter complètement",
+                    "Remplacer par de l'ibuprofène pour gérer la douleur résiduelle sans dépendance",
+                    "Accepter sa décision et l'accompagner dans un arrêt rapide sur 48h",
+                    "Décroissance progressive obligatoire avec suivi médical — ne jamais arrêter brutalement"
                 ],
-                correct: [1],
+                correct: [3],
                 explanation: "Après plusieurs semaines/mois de traitement opioïde, un arrêt brutal peut provoquer un syndrome de sevrage (anxiété, douleurs, troubles du sommeil, sueurs). Il faut TOUJOURS une décroissance progressive sur avis médical."
             },
             {
@@ -696,12 +696,12 @@
                 type: "QCU",
                 question: "Que doit-on tracer après un EPA ?",
                 options: [
-                    "Rien, c'est un entretien oral",
-                    "Compte-rendu bref dans le DMP/dossier patient avec les conclusions",
-                    "Uniquement la facturation",
-                    "Seulement si le patient présente un risque"
+                    "Compte-rendu dans le DMP/dossier patient avec les conclusions",
+                    "Uniquement la facturation dans le logiciel de gestion officinal",
+                    "Seulement si le patient présente un risque de mésusage identifié",
+                    "Uniquement en cas de mésusage avéré nécessitant une alerte au prescripteur"
                 ],
-                correct: [1],
+                correct: [0],
                 explanation: "La traçabilité est OBLIGATOIRE : renseigner un compte-rendu bref dans le DMP/dossier patient avec les conclusions de l'entretien, les messages clés transmis et le suivi envisagé. Conserver aussi la trame d'entretien renseignée."
             },
             {
@@ -722,12 +722,12 @@
                 type: "QCU",
                 question: "Un patient de 72 ans sous tramadol + 5 traitements chroniques vient pour son EPA. Que pouvez-vous proposer en plus ?",
                 options: [
-                    "Rien de particulier",
+                    "Rien de particulier, l'EPA couvre déjà l'ensemble des besoins",
+                    "Un entretien d'observance pharmaceutique pour ses traitements chroniques",
                     "Un bilan partagé de médication (BPM) ultérieur",
-                    "Un entretien asthme",
-                    "Un bilan de prévention"
+                    "Un bilan de prévention ciblé sur les risques liés à l'âge"
                 ],
-                correct: [1],
+                correct: [2],
                 explanation: "Patient > 65 ans avec ≥ 5 traitements chroniques = ÉLIGIBLE au Bilan Partagé de Médication (BPM). Vous pouvez le proposer lors de l'EPA pour optimiser l'ensemble de ses traitements (polymédication). Le bilan de prévention concerne d'autres contextes (femme enceinte, vaccination, etc.)."
             },
             {
@@ -748,10 +748,10 @@
                 type: "QCU",
                 question: "Quel est le signe principal d'un surdosage en opioïdes ?",
                 options: [
-                    "Tachycardie importante",
+                    "Tachycardie importante (accélération du rythme cardiaque)",
                     "Dépression respiratoire (respiration lente/faible)",
-                    "Hypertension artérielle",
-                    "Diarrhée importante"
+                    "Hypertension artérielle (élévation de la pression sanguine)",
+                    "Mydriase bilatérale (pupilles dilatées)"
                 ],
                 correct: [1],
                 explanation: "Le signe majeur de surdosage en opioïdes est la DÉPRESSION RESPIRATOIRE (respiration lente, superficielle) associée à une somnolence extrême. C'est une URGENCE VITALE : appeler le 15/112 immédiatement. Les opioïdes provoquent plutôt une constipation."
@@ -940,9 +940,9 @@
             }
 
             const correctAnswers = {
-                1: 'b',
+                1: 'a',
                 2: 'b',
-                3: 'b'
+                3: 'c'
             };
 
             const feedbacks = {
